@@ -10,10 +10,6 @@
   --trilho: #EDEDED;
 }
 
-[data-tema="pistache"] { --acento: #9FD86B; --acento-claro: #E9F6DC; }
-[data-tema="rosa"]     { --acento: #FF9DBA; --acento-claro: #FFE5EE; }
-[data-tema="amarelo"]  { --acento: #FFD23F; --acento-claro: #FFF3C4; }
-[data-tema="cobalto"]  { --acento: #3D5BFF; --acento-claro: #E2E8FF; }
 
 body {
   background: var(--branco);
@@ -93,6 +89,17 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.credito {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.7rem;
 }
 
 .mosaico {

@@ -11,10 +11,21 @@ import {
 
 const BASE = "/cafeterias";
 
-function Quadro({ c }: { c: Posicionada }) {
+function Quadro({ c, primeira }: { c: Posicionada; primeira: boolean }) {
   if (c.foto) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={`${BASE}/fotos/${c.foto}`} alt={c.nome} loading="lazy" />;
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${BASE}/fotos/${c.foto}`}
+          alt={c.nome}
+          loading={primeira ? "eager" : "lazy"}
+          fetchPriority={primeira ? "high" : "auto"}
+          decoding="async"
+        />
+        <span className="credito">Foto: Google Maps</span>
+      </>
+    );
   }
   const chaves = c.provados.map(iconeDoItem).slice(0, 4);
   return (
@@ -30,7 +41,7 @@ function Cartao({ c, ordem }: { c: Posicionada; ordem: number }) {
   return (
     <li className="cafe" style={{ "--ordem": ordem } as React.CSSProperties}>
       <div className="quadro">
-        <Quadro c={c} />
+        <Quadro c={c} primeira={ordem < 2} />
         <span className="pos" aria-label={`Posição ${c.posicao}`}>
           {c.posicao}
         </span>

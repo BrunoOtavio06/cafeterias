@@ -1,7 +1,7 @@
 // Para adicionar uma cafeteria: inclua ela em `cafeterias` e os itens provados em `itens`.
 // Notas de 0 a 10. O site calcula as médias, o total e a posição sozinho.
-// Foto da cafeteria: salve a imagem em public/fotos/ e adicione, por exemplo, foto: "ami-cafe.jpg".
-// Sem foto, o site mostra os ícones dos itens provados.
+// Foto da cafeteria: salve a imagem em public/fotos/ e coloque o nome do arquivo em `foto`.
+// As fotos atuais são a foto principal de cada lugar no Google Maps. Sem foto, o site mostra os ícones dos itens provados.
 
 import type { IconeChave } from "@/components/Icone";
 
@@ -18,15 +18,15 @@ export type Item = {
 };
 
 export const cafeterias: Cafeteria[] = [
-  { nome: "Ami Café", mapa: "https://www.google.com/maps/search/?api=1&query=Ami+Caf%C3%A9&query_place_id=ChIJadojiO9ZzpQRCmm1b-Wo0W0" },
-  { nome: "Ça-va Café", mapa: "https://www.google.com/maps/search/?api=1&query=%C3%87a-Va+Caf%C3%A9&query_place_id=ChIJzWgwX2tZzpQR5RS1sjpBmJc" },
-  { nome: "Casa dos Salgados", mapa: "https://www.google.com/maps/search/?api=1&query=Casa+dos+Salgados&query_place_id=ChIJjd3jcABZzpQRu9Nt3CUHQYk" },
-  { nome: "Caffè Latte Piccolo", mapa: "https://www.google.com/maps/search/?api=1&query=Piccolo+Paulista&query_place_id=ChIJ_3SgNQBZzpQRN43vbOdA57w" },
-  { nome: "Starbucks Top Center", mapa: "https://www.google.com/maps/search/?api=1&query=Starbucks+Top+Center&query_place_id=ChIJm0A6h7hZzpQR9KDgcv4DQsI" },
-  { nome: "Starbucks Pamplona", mapa: "https://www.google.com/maps/search/?api=1&query=Starbucks&query_place_id=ChIJoaJyxihZzpQRE7O5XHCX-dU" },
-  { nome: "Méqui 1000", mapa: "https://www.google.com/maps/search/?api=1&query=M%C3%A9qui+1000&query_place_id=ChIJwaQnpt1ZzpQRBoMnzqeUKFs" },
-  { nome: "Cacau Show", mapa: "https://www.google.com/maps/search/?api=1&query=Cacau+Show&query_place_id=ChIJffRXbM1ZzpQRKjc3SE6crKM" },
-  { nome: "We Coffee", mapa: "https://www.google.com/maps/search/?api=1&query=We+Coffee+Av.+Paulista&query_place_id=ChIJFyihjgJZzpQR8KrMuM3EzZ4" },
+  { nome: "Ami Café", foto: "ami-cafe.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Ami+Caf%C3%A9&query_place_id=ChIJadojiO9ZzpQRCmm1b-Wo0W0" },
+  { nome: "Ça-va Café", foto: "ca-va-cafe.webp", mapa: "https://www.google.com/maps/search/?api=1&query=%C3%87a-Va+Caf%C3%A9&query_place_id=ChIJzWgwX2tZzpQR5RS1sjpBmJc" },
+  { nome: "Casa dos Salgados", foto: "casa-dos-salgados.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Casa+dos+Salgados&query_place_id=ChIJjd3jcABZzpQRu9Nt3CUHQYk" },
+  { nome: "Caffè Latte Piccolo", foto: "caffe-latte-piccolo.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Piccolo+Paulista&query_place_id=ChIJ_3SgNQBZzpQRN43vbOdA57w" },
+  { nome: "Starbucks Top Center", foto: "starbucks-top-center.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Starbucks+Top+Center&query_place_id=ChIJm0A6h7hZzpQR9KDgcv4DQsI" },
+  { nome: "Starbucks Pamplona", foto: "starbucks-pamplona.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Starbucks&query_place_id=ChIJoaJyxihZzpQRE7O5XHCX-dU" },
+  { nome: "Méqui 1000", foto: "mequi-1000.webp", mapa: "https://www.google.com/maps/search/?api=1&query=M%C3%A9qui+1000&query_place_id=ChIJwaQnpt1ZzpQRBoMnzqeUKFs" },
+  { nome: "Cacau Show", foto: "cacau-show.webp", mapa: "https://www.google.com/maps/search/?api=1&query=Cacau+Show&query_place_id=ChIJffRXbM1ZzpQRKjc3SE6crKM" },
+  { nome: "We Coffee", foto: "we-coffee.webp", mapa: "https://www.google.com/maps/search/?api=1&query=We+Coffee+Av.+Paulista&query_place_id=ChIJFyihjgJZzpQR8KrMuM3EzZ4" },
 ];
 
 export const itens: Item[] = [

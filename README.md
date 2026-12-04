@@ -20,5 +20,3 @@ npm run dev
 ```
 
 O site abre em http://localhost:3000/cafeterias.
-
-Para comparar cores, use `?tema=pistache`, `?tema=rosa`, `?tema=amarelo` ou `?tema=cobalto` no fim do endereço.

@@ -27,9 +27,10 @@ const desenhos = {
   ),
   "pao-chocolate": (
     <>
-      <rect x="8" y="20" width="48" height="26" rx="9" fill={A} />
-      <path d="M20 21v24M44 21v24" />
-      <rect x="28" y="28" width="8" height="10" rx="1.5" fill="currentColor" />
+      <rect x="5" y="28" width="9" height="10" rx="2.5" fill="currentColor" />
+      <rect x="50" y="28" width="9" height="10" rx="2.5" fill="currentColor" />
+      <rect x="10" y="19" width="44" height="28" rx="11" fill={A} />
+      <path d="M22 20.5c-3.5 7-3.5 18 0 25M32 19.5c-3.5 7.5-3.5 19.5 0 27M42 20.5c-3.5 7-3.5 18 0 25" />
     </>
   ),
   "pao-de-queijo": (
@@ -42,15 +43,16 @@ const desenhos = {
   ),
   coxinha: (
     <>
-      <path d="M32 8c5 9 19 19 19 32a19 15 0 0 1-38 0c0-13 14-23 19-32z" fill={A} />
-      <path d="M25 34h.01M38 31h.01M31 43h.01M42 44h.01M22 46h.01" strokeWidth={4} />
+      <path d="M17 56h30" />
+      <path d="M32 7c2 6 8 12 13 19 4 5 6 10 6 15a19 14 0 0 1-38 0c0-5 2-10 6-15 5-7 11-13 13-19z" fill={A} />
+      <path d="M25 32h.01M37 30h.01M31 39h.01M41 41h.01M22 43h.01M32 47h.01" strokeWidth={3.5} />
     </>
   ),
   sanduiche: (
     <>
-      <path d="M13 31a9 9 0 0 1 5-17h28a9 9 0 0 1 5 17v21H13z" fill={A} />
-      <path d="M13 38h38" />
-      <path d="M21 38v6a2.5 2.5 0 0 0 5 0v-6M36 38v9a2.5 2.5 0 0 0 5 0v-9" fill="#fff" />
+      <path d="M10 30a9 9 0 0 1 3-17.5h38a9 9 0 0 1 3 17.5v21a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill={A} />
+      <path d="M17 30.5a4.5 4.5 0 0 1 0-9h30a4.5 4.5 0 0 1 0 9v16H17z" fill="#fff" />
+      <path d="M21 27h.01M35 25h.01M28 36h.01M41 33h.01M24 42h.01M38 42h.01" strokeWidth={3.5} />
     </>
   ),
   cookie: (
@@ -61,30 +63,33 @@ const desenhos = {
   ),
   brownie: (
     <>
-      <path d="M10 28l10-10h34v26L44 54H10z" fill={A} />
-      <path d="M10 28h34v26M44 28l10-10" />
-      <path d="M15 23c3-2 5 2 8 0s5 2 8 0 5 2 8 0" />
+      <rect x="9" y="22" width="46" height="32" rx="5" fill={A} />
+      <path d="M9 27a5 5 0 0 1 5-5h36a5 5 0 0 1 5 5v5c-2 0-3 4-5 4s-2-5-5-5-3 7-6 7-3-6-6-6-3 4-6 4-3-6-6-6-3 5-6 5-2-4-6-4z" fill="currentColor" />
+      <path d="M19 45h.01M32 47h.01M44 43h.01" strokeWidth={4} />
     </>
   ),
   choux: (
     <>
-      <path d="M9 39c0-13 10.5-21 23-21s23 8 23 21z" fill={A} />
-      <path d="M9 39c4 4 8-1 11.5 2.5S28 38 32 41.5s8-3 11.5 0S51 37 55 39" />
-      <path d="M11 44h42l-3 9H14z" fill={A} />
+      <path d="M14 56h36" />
+      <circle cx="32" cy="35" r="19" fill={A} />
+      <path d="M13.5 33A19 19 0 0 1 50.5 33c-2 0-2.5 5-4.5 5s-2-7-5-7-2.5 9-5 9-2.5-7-4.5-7-2.5 6-5 6-2.5-8-5-8-2 4-4.5 4-1.5-2-3.5-2z" fill="currentColor" />
+      <path d="M23 24a12 12 0 0 1 7-4" stroke="#fff" />
     </>
   ),
   cannoli: (
-    <g transform="rotate(-28 32 32)">
-      <rect x="13" y="23" width="38" height="18" rx="6" fill={A} />
-      <ellipse cx="11" cy="32" rx="5" ry="9" fill="#fff" />
-      <ellipse cx="53" cy="32" rx="5" ry="9" fill="#fff" />
-      <path d="M24 24v16M32 24v16M40 24v16" />
+    <g transform="rotate(-30 32 32)">
+      <path d="M17 21h30l3 3v16l-3 3H17l-3-3V24z" fill={A} />
+      <path d="M23 22l-3 20M30 22l-3 20M37 22l-3 20M44 22l-3 20" strokeWidth={2.5} />
+      <path d="M14 23c-8 0-10 6-10 9s2 9 10 9z" fill="#fff" />
+      <path d="M50 23c8 0 10 6 10 9s-2 9-10 9z" fill="#fff" />
+      <path d="M8 30h.01M10 36h.01M56 29h.01M54 35h.01" strokeWidth={3.5} />
     </g>
   ),
   empanada: (
     <>
-      <path d="M7 44a25 23 0 0 1 50 0z" fill={A} />
-      <path d="M12 41a20 18 0 0 1 40 0" strokeDasharray="1 6" />
+      <path d="M7 46A4.6 4.6 0 0 1 8.5 37.4A4.6 4.6 0 0 1 12.8 29.9A4.6 4.6 0 0 1 19.5 24.3A4.6 4.6 0 0 1 27.7 21.4A4.6 4.6 0 0 1 36.3 21.4A4.6 4.6 0 0 1 44.5 24.3A4.6 4.6 0 0 1 51.2 29.9A4.6 4.6 0 0 1 55.5 37.4A4.6 4.6 0 0 1 57 46Z" fill={A} />
+      <path d="M14 46a18 17 0 0 1 36 0" />
+      <path d="M26 37h.01M33 34h.01M39 38h.01" strokeWidth={3.5} />
     </>
   ),
 };
