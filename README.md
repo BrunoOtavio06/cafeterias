@@ -2,7 +2,7 @@
 
 Meu ranking pessoal de cafeterias em São Paulo: https://brunootavio06.github.io/cafeterias/
 
-Cada item provado leva nota de 0 a 10 em sabor, valor e aparência. A nota da cafeteria é a média dos itens em cada critério, e o total soma os três, até 30.
+Cada item provado leva nota de 0 a 10 em sabor, valor e aparência. A nota da cafeteria é a média dos itens em cada critério, e o total soma os três, até 30. No site, esse total aparece em estrelas, de forma proporcional: 30 pontos são 5 estrelas.
 
 ## Atualizar
 

@@ -136,12 +136,7 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
 
 /* Informações */
 
-.cabeca {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem 2rem;
-}
+.cabeca { display: block; }
 
 .nome {
   font-size: clamp(1.75rem, 3.4vw, 2.6rem);
@@ -151,21 +146,26 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
   letter-spacing: -0.01em;
 }
 
+.nota-final {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.estrelas {
+  display: block;
+  width: clamp(11.5rem, 17vw, 14.5rem);
+  height: auto;
+  color: var(--preto);
+}
+
 .total {
-  flex: none;
-  font-size: clamp(2.25rem, 4.4vw, 3.4rem);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
   font-weight: 850;
   font-variation-settings: "wdth" 120;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.total small {
-  font-size: 0.32em;
-  font-weight: 500;
-  font-variation-settings: "wdth" 100;
-  color: var(--cinza);
-  margin-left: 0.2rem;
 }
 
 .notas {
@@ -360,7 +360,8 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
 @media (max-width: 23rem) {
   .miolo { width: min(100% - 2rem, 76rem); }
   .nome { font-size: 1.55rem; }
-  .total { font-size: 2rem; }
+  .total { font-size: 1.85rem; }
+  .estrelas { width: 10.5rem; }
   .notas { gap: 0.6rem; }
   .nota-topo { font-size: 0.8rem; }
   .itens { font-size: 0.9rem; }

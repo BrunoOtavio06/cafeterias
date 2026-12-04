@@ -1,3 +1,4 @@
+import { Estrelas } from "@/components/Estrelas";
 import { Icone, iconeDoItem } from "@/components/Icone";
 import {
   criterios,
@@ -50,10 +51,10 @@ function Cartao({ c, ordem }: { c: Posicionada; ordem: number }) {
       <div className="info">
         <div className="cabeca">
           <h2 className="nome">{c.nome}</h2>
-          <p className="total">
-            {nota(c.total)}
-            <small>/30</small>
-          </p>
+          <div className="nota-final" role="img" aria-label={`${nota(c.total / 6)} de 5 estrelas`}>
+            <Estrelas valor={c.total / 6} id={`estrelas-${ordem}`} />
+            <p className="total">{nota(c.total / 6)}</p>
+          </div>
         </div>
 
         <div className="notas">
@@ -136,7 +137,7 @@ export default function Pagina() {
           <h1>Cafeterias</h1>
           <p>
             Meu ranking pessoal em São Paulo. Cada item provado leva nota de 0 a 10 em sabor, valor e
-            aparência, e o total vai até 30.
+            aparência, e a nota final vai de 1 a 5 estrelas.
           </p>
           <div className="vitrine">
             {tipos.map((k) => (
