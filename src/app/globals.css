@@ -35,7 +35,7 @@ body {
 }
 
 .topo h1 {
-  font-size: clamp(3.3rem, 13.2vw, 11rem);
+  font-size: clamp(2.5rem, 13.2vw, 11rem);
   font-weight: 850;
   font-variation-settings: "wdth" 125;
   line-height: 0.88;
@@ -305,6 +305,8 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
 }
 
 .mapa {
+  display: inline-block;
+  padding: 0.55rem 0;
   font-weight: 650;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -328,6 +330,12 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
 /* Telas menores */
 
 @media (max-width: 60rem) {
+  .cafe { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.75rem; }
+  .fichas li { font-size: 0.95rem; }
+  .acoes { flex-basis: 100%; column-gap: 1rem; }
+}
+
+@media (max-width: 40rem) {
   .cafe { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .quadro { aspect-ratio: 16 / 10; }
   .mosaico { padding: 6% 16%; }
@@ -336,7 +344,6 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
   .mosaico.n4 { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; padding: 6%; }
   .mosaico.n3 .icone:last-child { grid-column: auto; }
   .mosaico.n3 .icone, .mosaico.n4 .icone { width: 82%; }
-  .acoes { flex-basis: 100%; }
 }
 
 @media (max-width: 30rem) {
@@ -348,6 +355,19 @@ main { padding: clamp(1rem, 4vw, 3rem) 0 1rem; }
   .itens .num { width: auto; }
   .itens th { font-size: 0.8rem; }
   .item-nome .icone { width: 1.9rem; height: 1.9rem; }
+}
+
+@media (max-width: 23rem) {
+  .miolo { width: min(100% - 2rem, 76rem); }
+  .nome { font-size: 1.55rem; }
+  .total { font-size: 2rem; }
+  .notas { gap: 0.6rem; }
+  .nota-topo { font-size: 0.8rem; }
+  .itens { font-size: 0.9rem; }
+  .itens .num { padding-left: 0.5rem; }
+  .item-nome { gap: 0.5rem; }
+  .item-nome .icone { width: 1.6rem; height: 1.6rem; }
+  .visita { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
