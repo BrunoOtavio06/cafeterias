@@ -1,7 +1,23 @@
 // Para adicionar uma cafeteria: inclua ela em `cafeterias` e os itens provados em `itens`.
 // Notas de 0 a 10. O site calcula as médias, o total e a posição sozinho.
+// Foto da cafeteria: salve a imagem em public/fotos/ e adicione, por exemplo, foto: "ami-cafe.jpg".
+// Sem foto, o site mostra os ícones dos itens provados.
 
-const cafeterias = [
+import type { IconeChave } from "@/components/Icone";
+
+export type Cafeteria = { nome: string; mapa: string; foto?: string };
+
+export type Item = {
+  cafeteria: string;
+  item: string;
+  sabor: number;
+  valor: number;
+  aparencia: number;
+  data: string; // AAAA-MM-DD
+  icone?: IconeChave;
+};
+
+export const cafeterias: Cafeteria[] = [
   { nome: "Ami Café", mapa: "https://www.google.com/maps/search/?api=1&query=Ami+Caf%C3%A9&query_place_id=ChIJadojiO9ZzpQRCmm1b-Wo0W0" },
   { nome: "Ça-va Café", mapa: "https://www.google.com/maps/search/?api=1&query=%C3%87a-Va+Caf%C3%A9&query_place_id=ChIJzWgwX2tZzpQR5RS1sjpBmJc" },
   { nome: "Casa dos Salgados", mapa: "https://www.google.com/maps/search/?api=1&query=Casa+dos+Salgados&query_place_id=ChIJjd3jcABZzpQRu9Nt3CUHQYk" },
@@ -13,7 +29,7 @@ const cafeterias = [
   { nome: "We Coffee", mapa: "https://www.google.com/maps/search/?api=1&query=We+Coffee+Av.+Paulista&query_place_id=ChIJFyihjgJZzpQR8KrMuM3EzZ4" },
 ];
 
-const itens = [
+export const itens: Item[] = [
   { cafeteria: "Cacau Show", item: "Café", sabor: 10, valor: 8, aparencia: 7, data: "2026-09-02" },
   { cafeteria: "Cacau Show", item: "Croissant", sabor: 8, valor: 5, aparencia: 3, data: "2026-09-02" },
   { cafeteria: "We Coffee", item: "Café", sabor: 5, valor: 6, aparencia: 2, data: "2026-09-02" },

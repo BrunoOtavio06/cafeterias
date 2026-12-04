@@ -1,0 +1,153 @@
+import { Icone, iconeDoItem } from "@/components/Icone";
+import {
+  criterios,
+  dataPorExtenso,
+  formatarVisitas,
+  itens,
+  montarRanking,
+  nota,
+  type Posicionada,
+} from "@/lib/ranking";
+
+const BASE = "/cafeterias";
+
+function Quadro({ c }: { c: Posicionada }) {
+  if (c.foto) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={`${BASE}/fotos/${c.foto}`} alt={c.nome} loading="lazy" />;
+  }
+  const chaves = c.provados.map(iconeDoItem).slice(0, 4);
+  return (
+    <div className={`mosaico n${chaves.length}`}>
+      {chaves.map((k, i) => (
+        <Icone key={i} nome={k} />
+      ))}
+    </div>
+  );
+}
+
+function Cartao({ c, ordem }: { c: Posicionada; ordem: number }) {
+  return (
+    <li className="cafe" style={{ "--ordem": ordem } as React.CSSProperties}>
+      <div className="quadro">
+        <Quadro c={c} />
+        <span className="pos" aria-label={`Posição ${c.posicao}`}>
+          {c.posicao}
+        </span>
+      </div>
+
+      <div className="info">
+        <div className="cabeca">
+          <h2 className="nome">{c.nome}</h2>
+          <p className="total">
+            {nota(c.total)}
+            <small>/30</small>
+          </p>
+        </div>
+
+        <div className="notas">
+          {criterios.map(({ chave, nome }) => (
+            <div className="nota" key={chave}>
+              <div className="nota-topo">
+                <span className="rotulo">{nome}</span>
+                <span className="valor">{nota(c.medias[chave])}</span>
+              </div>
+              <div className="barra">
+                <i style={{ "--v": c.medias[chave] / 10 } as React.CSSProperties} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <ul className="fichas">
+          {c.provados.map((item) => (
+            <li key={item.item}>
+              <Icone nome={iconeDoItem(item)} />
+              <span>{item.item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="fim">
+        <details className="detalhe">
+          <summary className="ver">
+            <span className="abrir">Ver notas dos itens</span>
+            <span className="fechar">Fechar notas</span>
+          </summary>
+          <table className="itens">
+            <thead>
+              <tr>
+                <th>Item</th>
+                {criterios.map(({ nome }) => (
+                  <th className="num" key={nome}>{nome}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {c.provados.map((item) => (
+                <tr key={item.item}>
+                  <td>
+                    <span className="item-nome">
+                      <Icone nome={iconeDoItem(item)} />
+                      {item.item}
+                    </span>
+                  </td>
+                  {criterios.map(({ chave }) => (
+                    <td className="num" key={chave}>{nota(item[chave])}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+
+        <div className="acoes">
+          <a className="mapa" href={c.mapa} target="_blank" rel="noopener">
+            Google Maps
+          </a>
+          <span className="visita">Visitei em {formatarVisitas(c.visitas)}</span>
+        </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export default function Pagina() {
+  const ranking = montarRanking();
+  const tipos = [...new Set(itens.map(iconeDoItem))];
+  const ultima = itens.map((i) => i.data).sort().at(-1);
+
+  return (
+    <>
+      <header className="topo">
+        <div className="miolo">
+          <h1>Cafeterias</h1>
+          <p>
+            Meu ranking pessoal em São Paulo. Cada item provado leva nota de 0 a 10 em sabor, valor e
+            aparência, e o total vai até 30.
+          </p>
+          <div className="vitrine">
+            {tipos.map((k) => (
+              <Icone key={k} nome={k} />
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <main className="miolo">
+        <ol className="ranking">
+          {ranking.map((c, i) => (
+            <Cartao key={c.nome} c={c} ordem={i} />
+          ))}
+        </ol>
+      </main>
+
+      {ultima && (
+        <footer className="miolo rodape">
+          {ranking.length} cafeterias e {itens.length} itens. Última visita em {dataPorExtenso(ultima)}.
+        </footer>
+      )}
+    </>
+  );
+}
