@@ -1,5 +1,6 @@
 import { Estrelas } from "@/components/Estrelas";
 import { Icone, iconeDoItem } from "@/components/Icone";
+import { Indicador } from "@/components/Indicador";
 import {
   criterios,
   dataPorExtenso,
@@ -40,7 +41,7 @@ function Quadro({ c, primeira }: { c: Posicionada; primeira: boolean }) {
 
 function Cartao({ c, ordem }: { c: Posicionada; ordem: number }) {
   return (
-    <li className="cafe" style={{ "--ordem": ordem } as React.CSSProperties}>
+    <li className="cafe slide" style={{ "--ordem": ordem } as React.CSSProperties}>
       <div className="quadro">
         <Quadro c={c} primeira={ordem < 2} />
         <span className="pos" aria-label={`Posição ${c.posicao}`}>
@@ -131,24 +132,33 @@ export default function Pagina() {
   const ultima = itens.map((i) => i.data).sort().at(-1);
 
   return (
-    <>
-      <header className="topo">
-        <div className="miolo">
+    <div className="deck">
+      <header className="topo slide">
+        <div className="miolo topo-dentro">
           <h1>Cafeterias</h1>
-          <p>
-            Meu ranking pessoal em São Paulo. Cada item provado leva nota de 0 a 10 em sabor, valor e
-            aparência, e a nota final vai de 1 a 5 estrelas.
-          </p>
-          <div className="vitrine">
-            {tipos.map((k) => (
-              <Icone key={k} nome={k} />
-            ))}
+          <div className="topo-base">
+            <p>
+              Meu ranking pessoal em São Paulo. Cada item provado leva nota de 0 a 10 em sabor, valor e
+              aparência, e a nota final vai de 1 a 5 estrelas.
+            </p>
+            <div className="vitrine">
+              {tipos.map((k) => (
+                <Icone key={k} nome={k} />
+              ))}
+            </div>
           </div>
         </div>
+        <a className="descer" href="#ranking">
+          <span className="so-pc">Role para ver o ranking</span>
+          <span className="so-celular">Deslize para ver o ranking</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
       </header>
 
-      <main className="miolo">
-        <ol className="ranking">
+      <main className="miolo lista" id="ranking">
+        <ol className="ranking" role="list">
           {ranking.map((c, i) => (
             <Cartao key={c.nome} c={c} ordem={i} />
           ))}
@@ -160,6 +170,8 @@ export default function Pagina() {
           {ranking.length} cafeterias e {itens.length} itens. Última visita em {dataPorExtenso(ultima)}.
         </footer>
       )}
-    </>
+
+      <Indicador rotulos={["Capa", ...ranking.map((c) => `${c.posicao}º ${c.nome}`)]} />
+    </div>
   );
 }
